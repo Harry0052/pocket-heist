@@ -121,6 +121,20 @@ func test_full_screen_flow_and_state_machine() -> void:
 	eq(str(_scr().call("route")), walk, "the plan is still there")
 	eq(int(_scr().get("plan")["attempts"]), 1, "and the try count")
 
+	# ---- regression (found by the soak): a route that stops short, then "Back to planning" while it waits
+	ok(await _press("ClearButton"), "clear")
+	_scr().call("add_step", "U")
+	ok(await _press("PlayButton"), "PLAY a one-step route that stops short")
+	ok(await _wait(func() -> bool: return str(_scr().get("mode")) == "caught", 3000), "it stops short")
+	eq(bool((_scr().get("frames") as Array)[-1]["ended"]), true, "because the route ended, not an alarm")
+	# back to planning during the wait, then PLAY again at once: the old wait ends while the new run has stopped too
+	_scr().call("replan")
+	ok(await _press("PlayButton"), "PLAY again straight away")
+	for i in 240:
+		await tree.process_frame
+	eq(str(_scr().get("mode")), "plan", "the overlapping waits leave the heist working")
+	eq(str(_scr().call("route")), "U", "with the route as it was")
+
 	# ---- pause
 	App.pause()
 	eq(App.state, "PAUSED", "paused")

@@ -15,6 +15,7 @@ var run: HeistRun
 var plan: Dictionary
 var mode: String = "plan"
 var tutorial: bool = false
+var _run_no: int = 0          # each PLAY gets a number, so a late wait never acts on a newer run
 var frames: Array[Dictionary] = []
 var frame_i: int = 0
 var _tick_t: float = 0.0
@@ -337,6 +338,7 @@ func play() -> void:
 		Audio.play("boop", -8.0)
 		return
 	frames = run.play(route(), int(plan["smoke_at"]))
+	_run_no += 1
 	frame_i = 0
 	_tick_t = 0.0
 	mode = "play"
@@ -393,18 +395,22 @@ func _alarm(f: Dictionary) -> void:
 	book.alarm(hid)
 	Save.flush()
 	_say("Spotted! The guard walked right into you." if str(f["reason"]) == "bumped" else ("Spotted by a guard for two ticks!" if str(f["reason"]) == "guard" else "Spotted by a camera for two ticks! Stand still and cameras won't notice you."))
+	var mine := _run_no
 	await get_tree().create_timer(0.4 if App.reduced_motion() else 1.3).timeout
-	if is_inside_tree() and mode == "caught":
+	if is_inside_tree() and mode == "caught" and mine == _run_no:
 		replan()
 		_say("Try another route - the ! marks where you were caught.")
 
 
 func _stopped() -> void:
 	mode = "caught"
+	# read the result now: "Back to planning" (from pause) may clear the frames while we wait
+	var have := bool(frames[frames.size() - 1]["have"]) if not frames.is_empty() else false
+	var mine := _run_no
 	await get_tree().create_timer(0.6).timeout
-	if is_inside_tree() and mode == "caught":
+	if is_inside_tree() and mode == "caught" and mine == _run_no:
 		replan()
-		_say("Your route stops before the exit - keep drawing." if bool(frames[frames.size() - 1]["have"]) else "Your route stops before the treasure - keep drawing.")
+		_say("Your route stops before the exit - keep drawing." if have else "Your route stops before the treasure - keep drawing.")
 
 
 ## Back to planning (the route is kept).

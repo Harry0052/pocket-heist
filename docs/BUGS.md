@@ -29,6 +29,7 @@ None known.
 
 ## Fixed during the build
 
+- The 20-minute soak found a crash: going back to planning while a stopped route was waiting, then pressing PLAY again at once, let the old wait read a cleared run. Each run now carries a number, so a late wait never touches a newer run; the flow test reproduces the exact sequence.
 - Pressing PLAY on the first heist dropped the tutorial state, so finishing it never marked the guide as done; caught by the flow test.
 - A damaged save with a non-true/false flag crashed the save repair; caught by the save-repair test.
 - The board drew its outer wall over the line of text above it; seen in the screenshots and fixed by clipping the board.
