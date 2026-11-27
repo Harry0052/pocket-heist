@@ -1,0 +1,887 @@
+{
+	"_comment": "Pocket Heist heists. Grid: # wall, . floor, S start, E exit, $ treasure, c coin. Guards walk 'path' (each step one tile): pingpong (back and forth), loop (round and round) or turn (stand and turn through 'facings', 'hold' ticks each). Cameras sweep through 'facings', 'hold' ticks each, and only notice movement. 'solution' is a reference route (moves U D L R, W = wait; smoke_at = the tick the smoke bomb goes off, -1 none) found by HeistSolver and checked by tests/test_heist.gd and tools/heist_report.gd.",
+	"tuning": {
+		"tick_secs": 0.34,
+		"hint_after": 2,
+		"clean_attempts": 3
+	},
+	"sets": [
+		{
+			"id": "town",
+			"name": "Toy Town"
+		},
+		{
+			"id": "museum",
+			"name": "The Museum"
+		},
+		{
+			"id": "vault",
+			"name": "Grand Vault"
+		}
+	],
+	"heists": [
+		{
+			"id": "practice",
+			"set": "town",
+			"name": "Practice Run",
+			"trophy": "Golden Duck",
+			"needs_timing": false,
+			"grid": [
+				"#######",
+				"#..$..#",
+				"#.....#",
+				"#.###.#",
+				"#.....#",
+				"#.....#",
+				"#.c...#",
+				"#S...E#",
+				"#######"
+			],
+			"guards": [],
+			"cameras": [],
+			"solution": {
+				"route": "URUULUUURRDRRDDDDD",
+				"smoke_at": -1
+			}
+		},
+		{
+			"id": "camera_sweep",
+			"set": "town",
+			"name": "Camera Sweep",
+			"trophy": "Ruby Teapot",
+			"needs_timing": true,
+			"grid": [
+				"#######",
+				"#.$...#",
+				"#.....#",
+				"#..#..#",
+				"#.....#",
+				"#.....#",
+				"#c....#",
+				"#S...E#",
+				"#######"
+			],
+			"guards": [],
+			"cameras": [
+				{
+					"at": [
+						3,
+						3
+					],
+					"facings": [
+						"D",
+						"L",
+						"U",
+						"R"
+					],
+					"hold": 3,
+					"range": 3
+				}
+			],
+			"solution": {
+				"route": "UUURUUUDDDDDDRRR",
+				"smoke_at": -1
+			}
+		},
+		{
+			"id": "night_guard",
+			"set": "town",
+			"name": "Night Guard",
+			"trophy": "Silver Robot",
+			"needs_timing": true,
+			"grid": [
+				"#######",
+				"#..$..#",
+				"#.....#",
+				"#.....#",
+				"#.....#",
+				"#.....#",
+				"#.c...#",
+				"#S...E#",
+				"#######"
+			],
+			"guards": [
+				{
+					"path": [
+						[
+							3,
+							2
+						],
+						[
+							3,
+							3
+						],
+						[
+							3,
+							4
+						],
+						[
+							3,
+							5
+						],
+						[
+							3,
+							6
+						]
+					],
+					"mode": "pingpong",
+					"range": 4
+				}
+			],
+			"cameras": [],
+			"solution": {
+				"route": "URUUUUURDDDDRDDR",
+				"smoke_at": -1
+			}
+		},
+		{
+			"id": "two_shifts",
+			"set": "town",
+			"name": "Two Shifts",
+			"trophy": "Pearl Yo-yo",
+			"needs_timing": true,
+			"grid": [
+				"#######",
+				"#..$..#",
+				"#.....#",
+				"#.#.#.#",
+				"#.....#",
+				"#.#.#.#",
+				"#...c.#",
+				"#S...E#",
+				"#######"
+			],
+			"guards": [
+				{
+					"path": [
+						[
+							3,
+							2
+						],
+						[
+							3,
+							3
+						],
+						[
+							3,
+							4
+						],
+						[
+							3,
+							5
+						],
+						[
+							3,
+							6
+						]
+					],
+					"mode": "pingpong",
+					"range": 4
+				},
+				{
+					"path": [
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						],
+						[
+							5,
+							4
+						]
+					],
+					"mode": "pingpong",
+					"range": 3
+				}
+			],
+			"cameras": [],
+			"solution": {
+				"route": "UUUUUURRDRRDDDDLDR",
+				"smoke_at": -1
+			}
+		},
+		{
+			"id": "round_and_round",
+			"set": "museum",
+			"name": "Round and Round",
+			"trophy": "Crystal Snail",
+			"needs_timing": true,
+			"grid": [
+				"#######",
+				"#..$..#",
+				"#.###.#",
+				"#.###.#",
+				"#.###.#",
+				"#.....#",
+				"#S.c.E#",
+				"#######"
+			],
+			"guards": [
+				{
+					"path": [
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							5,
+							2
+						],
+						[
+							5,
+							3
+						],
+						[
+							5,
+							4
+						],
+						[
+							5,
+							5
+						],
+						[
+							4,
+							5
+						],
+						[
+							3,
+							5
+						],
+						[
+							2,
+							5
+						],
+						[
+							1,
+							5
+						],
+						[
+							1,
+							4
+						],
+						[
+							1,
+							3
+						],
+						[
+							1,
+							2
+						]
+					],
+					"mode": "loop",
+					"range": 3
+				},
+				{
+					"path": [
+						[
+							5,
+							5
+						],
+						[
+							4,
+							5
+						],
+						[
+							3,
+							5
+						],
+						[
+							2,
+							5
+						],
+						[
+							1,
+							5
+						],
+						[
+							1,
+							4
+						],
+						[
+							1,
+							3
+						],
+						[
+							1,
+							2
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							1
+						],
+						[
+							3,
+							1
+						],
+						[
+							4,
+							1
+						],
+						[
+							5,
+							1
+						],
+						[
+							5,
+							2
+						],
+						[
+							5,
+							3
+						],
+						[
+							5,
+							4
+						]
+					],
+					"mode": "loop",
+					"range": 3
+				}
+			],
+			"cameras": [],
+			"solution": {
+				"route": "RRULLUUUURRRRDDDDD",
+				"smoke_at": -1
+			}
+		},
+		{
+			"id": "look_both_ways",
+			"set": "museum",
+			"name": "Look Both Ways",
+			"trophy": "Jade Rocket",
+			"needs_timing": true,
+			"grid": [
+				"#######",
+				"#.$..c#",
+				"#.....#",
+				"#.....#",
+				"###.###",
+				"#.....#",
+				"#.....#",
+				"#S...E#",
+				"#######"
+			],
+			"guards": [
+				{
+					"path": [
+						[
+							3,
+							2
+						]
+					],
+					"mode": "turn",
+					"facings": [
+						"L",
+						"D",
+						"R",
+						"D"
+					],
+					"hold": 2,
+					"range": 3
+				}
+			],
+			"cameras": [],
+			"solution": {
+				"route": "UURRUULUURRRDDLLDDDDRR",
+				"smoke_at": -1
+			}
+		},
+		{
+			"id": "smoke_screen",
+			"set": "museum",
+			"name": "Smoke Screen",
+			"trophy": "Emerald Frog",
+			"needs_timing": true,
+			"smoke": 1,
+			"grid": [
+				"#######",
+				"#$....#",
+				"###.###",
+				"#.....#",
+				"#.....#",
+				"#.....#",
+				"#.c...#",
+				"#S...E#",
+				"#######"
+			],
+			"guards": [
+				{
+					"path": [
+						[
+							5,
+							1
+						]
+					],
+					"mode": "turn",
+					"facings": [
+						"L"
+					],
+					"hold": 4,
+					"range": 5
+				}
+			],
+			"cameras": [
+				{
+					"at": [
+						0,
+						4
+					],
+					"facings": [
+						"R",
+						"U"
+					],
+					"hold": 3,
+					"range": 5
+				}
+			],
+			"solution": {
+				"route": "URUUURUULLRRDDDDDDRR",
+				"smoke_at": 9
+			}
+		},
+		{
+			"id": "gallery",
+			"set": "museum",
+			"name": "The Gallery",
+			"trophy": "Gold Pineapple",
+			"needs_timing": true,
+			"grid": [
+				"#######",
+				"#..$..#",
+				"#.....#",
+				"#.#.#.#",
+				"#.....#",
+				"#.#.#.#",
+				"#c....#",
+				"#S...E#",
+				"#######"
+			],
+			"guards": [
+				{
+					"path": [
+						[
+							1,
+							4
+						],
+						[
+							2,
+							4
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							4
+						],
+						[
+							5,
+							4
+						]
+					],
+					"mode": "pingpong",
+					"range": 3
+				}
+			],
+			"cameras": [
+				{
+					"at": [
+						0,
+						2
+					],
+					"facings": [
+						"R",
+						"D"
+					],
+					"hold": 3,
+					"range": 4
+				},
+				{
+					"at": [
+						6,
+						6
+					],
+					"facings": [
+						"L",
+						"U"
+					],
+					"hold": 3,
+					"range": 4
+				}
+			],
+			"solution": {
+				"route": "UUUUUURWRDDDDDDRR",
+				"smoke_at": -1
+			}
+		},
+		{
+			"id": "long_hall",
+			"set": "vault",
+			"name": "The Long Hall",
+			"trophy": "Diamond Dice",
+			"needs_timing": true,
+			"grid": [
+				"#######",
+				"#.$.c.#",
+				"#.###.#",
+				"#.#...#",
+				"#.#.#.#",
+				"#...#.#",
+				"#.###.#",
+				"#S...E#",
+				"#######"
+			],
+			"guards": [
+				{
+					"path": [
+						[
+							5,
+							1
+						],
+						[
+							5,
+							2
+						],
+						[
+							5,
+							3
+						],
+						[
+							5,
+							4
+						],
+						[
+							5,
+							5
+						],
+						[
+							5,
+							6
+						]
+					],
+					"mode": "pingpong",
+					"range": 3
+				}
+			],
+			"cameras": [
+				{
+					"at": [
+						2,
+						4
+					],
+					"facings": [
+						"L",
+						"R"
+					],
+					"hold": 3,
+					"range": 3
+				}
+			],
+			"solution": {
+				"route": "UUUUUURRRLLLDDDDDDRRRR",
+				"smoke_at": -1
+			}
+		},
+		{
+			"id": "twin_cameras",
+			"set": "vault",
+			"name": "Twin Cameras",
+			"trophy": "Ruby Crown",
+			"needs_timing": true,
+			"grid": [
+				"#######",
+				"#c.$..#",
+				"#.....#",
+				"#.....#",
+				"#.....#",
+				"#.....#",
+				"#.....#",
+				"#S...E#",
+				"#######"
+			],
+			"guards": [],
+			"cameras": [
+				{
+					"at": [
+						0,
+						3
+					],
+					"facings": [
+						"R",
+						"D",
+						"U"
+					],
+					"hold": 2,
+					"range": 5
+				},
+				{
+					"at": [
+						6,
+						5
+					],
+					"facings": [
+						"L",
+						"U",
+						"D"
+					],
+					"hold": 2,
+					"range": 5
+				}
+			],
+			"solution": {
+				"route": "UUUUUURRDDDDWDDRR",
+				"smoke_at": -1
+			}
+		},
+		{
+			"id": "night_shift",
+			"set": "vault",
+			"name": "Night Shift",
+			"trophy": "Sapphire Owl",
+			"needs_timing": true,
+			"grid": [
+				"#######",
+				"#..$..#",
+				"#.#.#.#",
+				"#.....#",
+				"#.#.#.#",
+				"#.....#",
+				"#.#.#.#",
+				"#S..cE#",
+				"#######"
+			],
+			"guards": [
+				{
+					"path": [
+						[
+							1,
+							1
+						],
+						[
+							1,
+							2
+						],
+						[
+							1,
+							3
+						],
+						[
+							1,
+							4
+						],
+						[
+							1,
+							5
+						],
+						[
+							1,
+							6
+						]
+					],
+					"mode": "pingpong",
+					"range": 4
+				},
+				{
+					"path": [
+						[
+							5,
+							6
+						],
+						[
+							5,
+							5
+						],
+						[
+							5,
+							4
+						],
+						[
+							5,
+							3
+						],
+						[
+							5,
+							2
+						],
+						[
+							5,
+							1
+						]
+					],
+					"mode": "pingpong",
+					"range": 4
+				},
+				{
+					"path": [
+						[
+							1,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							5,
+							3
+						]
+					],
+					"mode": "pingpong",
+					"range": 3
+				}
+			],
+			"cameras": [],
+			"solution": {
+				"route": "RRUUUWUUUDDDDDDRR",
+				"smoke_at": -1
+			}
+		},
+		{
+			"id": "big_one",
+			"set": "vault",
+			"name": "The Big One",
+			"trophy": "The Moon Diamond",
+			"needs_timing": true,
+			"smoke": 1,
+			"grid": [
+				"#######",
+				"#$....#",
+				"###.###",
+				"#.....#",
+				"#.#.#.#",
+				"#.....#",
+				"#c....#",
+				"#S...E#",
+				"#######"
+			],
+			"guards": [
+				{
+					"path": [
+						[
+							5,
+							1
+						]
+					],
+					"mode": "turn",
+					"facings": [
+						"L"
+					],
+					"hold": 4,
+					"range": 5
+				},
+				{
+					"path": [
+						[
+							1,
+							5
+						],
+						[
+							2,
+							5
+						],
+						[
+							3,
+							5
+						],
+						[
+							4,
+							5
+						],
+						[
+							5,
+							5
+						],
+						[
+							5,
+							4
+						],
+						[
+							5,
+							3
+						],
+						[
+							4,
+							3
+						],
+						[
+							3,
+							3
+						],
+						[
+							2,
+							3
+						],
+						[
+							1,
+							3
+						],
+						[
+							1,
+							4
+						]
+					],
+					"mode": "loop",
+					"range": 3
+				}
+			],
+			"cameras": [
+				{
+					"at": [
+						6,
+						6
+					],
+					"facings": [
+						"L",
+						"U"
+					],
+					"hold": 3,
+					"range": 5
+				}
+			],
+			"solution": {
+				"route": "UWURRUUUULLRRDDDDRRDD",
+				"smoke_at": 10
+			}
+		}
+	]
+}

@@ -1,0 +1,16 @@
+Pocket Heist content report: 12 heists in 3 sets.
+
+  Practice Run     16 ticks shortest, 18 with every coin  plain walk: won     OK
+  Camera Sweep     16 ticks shortest, 16 with every coin  plain walk: alarm   OK
+  Night Guard      16 ticks shortest, 16 with every coin  plain walk: alarm   OK
+  Two Shifts       16 ticks shortest, 18 with every coin  plain walk: alarm   OK
+  Round and Round  18 ticks shortest, 18 with every coin  plain walk: alarm   OK
+  Look Both Ways   18 ticks shortest, 22 with every coin  plain walk: alarm   OK
+  Smoke Screen     20 ticks shortest, 20 with every coin  plain walk: alarm   OK
+  The Gallery      17 ticks shortest, 17 with every coin  plain walk: alarm   OK
+  The Long Hall    18 ticks shortest, 22 with every coin  plain walk: alarm   OK
+  Twin Cameras     17 ticks shortest, 17 with every coin  plain walk: alarm   OK
+  Night Shift      17 ticks shortest, 17 with every coin  plain walk: alarm   OK
+  The Big One      21 ticks shortest, 21 with every coin  plain walk: alarm   OK
+
+RESULT: every heist's reference route wins, every heist can be fully looted, and timing (or smoke) is needed where it should be

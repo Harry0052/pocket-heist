@@ -1,0 +1,55 @@
+{
+	"title": "Pocket Heist",
+	"sweeps": [
+		{"label": "Every heist is solved from scratch; plain walks get caught where timing matters (content report)", "file": "docs/heist_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every heist's reference route wins"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Draw cannot cross walls.",
+			"how": "A route only extends onto a neighbouring floor square: a drag or tap onto a wall adds nothing and says so. Routes through walls, off the map, with unknown moves or longer than the tick limit are invalid, and a saved route like that is dropped on load.",
+			"tests": ["test_heist.gd::test_t01_routes_cannot_cross_walls", "test_heist.gd::test_random_routes_stress"],
+			"bot": ["a drag into a wall draws nothing (T01)", "the route drawn by finger, square by square"]},
+		{"id": "T02", "text": "Moving guards use discrete predictable ticks.",
+			"how": "A guard's square and facing are a pure function of the tick: back-and-forth, loop and stand-and-turn patterns move exactly one square per tick (or turn on a fixed hold), always look where they're going, and every heist's schedule repeats exactly after its period. No randomness.",
+			"tests": ["test_heist.gd::test_t02_guards_move_in_discrete_predictable_ticks"]},
+		{"id": "T03", "text": "Camera sight matches visual cone.",
+			"how": "One function, map.cone(), gives the squares a guard or camera sees (guards narrow, cameras wider, cut by walls and smoke). The screen draws exactly those squares and the rules detect with exactly those squares; a thief in a drawn square is seen and nowhere else.",
+			"tests": ["test_heist.gd::test_t03_sight_matches_the_drawn_cone", "test_heist.gd::test_cameras_only_notice_movement"]},
+		{"id": "T04", "text": "Alarms are two-tick with feedback.",
+			"how": "Seen for one tick: a '!' over the thief and whoever saw it, with a warning sound. Seen on the next tick too: the alarm (sound, message saying who), and back to planning with the route kept and the spot marked. Walking into a guard is an instant alarm. Stepping out of sight resets the count.",
+			"tests": ["test_heist.gd::test_t04_alarms_take_two_ticks_with_a_warning", "test_heist.gd::test_bumping_into_a_guard", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the plain walk is spotted (two ticks in sight: T04)", "back to planning", "with the route kept", "one try counted"]},
+		{"id": "T05", "text": "Replay resets schedules.",
+			"how": "Every PLAY replays the route from tick 0 with the schedules from tick 0: playing the same route twice gives the very same ticks, and the first frame is always tick 0's schedule.",
+			"tests": ["test_heist.gd::test_t05_replay_resets_schedules"],
+			"bot": ["away with the reference route"]},
+		{"id": "T06", "text": "All levels pass a stored reference solution.",
+			"how": "Each heist stores a reference route found by the solver. It keeps to the floor, escapes and takes every coin. For heists that need timing, the plain shortest walk gets caught. The content report re-solves every heist from scratch and checks smoke heists can't be done without smoke.",
+			"tests": ["test_heist.gd::test_t06_every_heist_passes_its_reference_route", "test_heist.gd::test_smoke_hides_the_thief"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home: every text has enough contrast"]},
+		{"case": "First tutorial", "how": "PLAY goes straight into the first heist (no guards). Hints show dragging to the treasure, then to the exit, then pressing PLAY.", "bot": ["the first heist is guided", "got away"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification. The plan is saved after every change. A real call needs a device.", "bot": ["the plan is on disk"]},
+		{"case": "App background then resume", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_kit.gd::test_flush_saves_every_change_even_without_commit"], "bot": ["the plan is on disk"]},
+		{"case": "Rapid double tapping", "how": "PLAY and the planning buttons are disabled while a run plays; an escape is recorded once.", "tests": ["test_heist.gd::test_stars_unlocks_and_trophies"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A drag that leaves the board stops adding squares; only neighbouring floor squares are ever added.", "tests": ["test_heist.gd::test_t01_routes_cannot_cross_walls"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings. Layouts are checked from a 360 x 640 phone to a 768 x 1024 tablet.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "The rules are tick-based; the playback speed is a fixed time per tick, whatever the frame rate.", "tests": ["test_heist.gd::test_t05_replay_resets_schedules"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_heist.gd::test_save_repair"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "Recording the same escape twice changes nothing; stars only go up.", "tests": ["test_heist.gd::test_stars_unlocks_and_trophies"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: 60 random floor routes (with random smoke) in every heist each end exactly one way: escaped, alarm or stopped short.", "tests": ["test_heist.gd::test_random_routes_stress"]},
+		{"case": "Planning tools", "how": "The timeline previews any tick; undo and clear edit the route; smoke is placed on a route square; the hint shows the reference route after two alarms (and costs the clean star).", "tests": ["test_heist.gd::test_stars_unlocks_and_trophies"], "bot": ["the timeline previews a tick in the middle", "the route cleared", "three stars: escaped, every coin, first try", "Camera Sweep done"]}
+	],
+	"not_tested": [
+		"Play by real people on a physical phone.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}
