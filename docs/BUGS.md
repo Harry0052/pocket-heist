@@ -29,6 +29,7 @@ None known.
 
 ## Fixed during the build
 
+- An alarm now passes through the RESULTS state (the blueprint's alarm/redo step) before planning again. Before, long plan-and-alarm cycles never changed state, and the soak's watchdog (rightly) couldn't tell play from a freeze.
 - The 20-minute soak found a crash: going back to planning while a stopped route was waiting, then pressing PLAY again at once, let the old wait read a cleared run. Each run now carries a number, so a late wait never touches a newer run; the flow test reproduces the exact sequence.
 - Pressing PLAY on the first heist dropped the tutorial state, so finishing it never marked the guide as done; caught by the flow test.
 - A damaged save with a non-true/false flag crashed the save repair; caught by the save-repair test.

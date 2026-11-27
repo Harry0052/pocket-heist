@@ -106,9 +106,11 @@ func test_full_screen_flow_and_state_machine() -> void:
 	_enter_route(walk)
 	ok(await _press("PlayButton"), "PLAY the plain walk")
 	ok(await _wait(func() -> bool: return str(_scr().get("mode")) == "caught", 3000), "spotted")
+	eq(App.state, "RESULTS", "the alarm is the RESULTS step (alarm / redo)")
 	ok(await _wait(func() -> bool: return str(_scr().get("mode")) == "plan", 3000), "back to planning")
 	eq(str(_scr().call("route")), walk, "the route is kept")
 	eq(int(Progress.book(Save.data).plan("camera_sweep")["attempts"]), 1, "one try counted")
+	eq(App.state, "PLAYING", "and planning again is PLAYING")
 
 	# ---- closed and reopened
 	await _close_app()

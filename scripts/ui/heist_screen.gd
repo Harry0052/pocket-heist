@@ -388,6 +388,7 @@ func _advance() -> void:
 
 func _alarm(f: Dictionary) -> void:
 	mode = "caught"
+	App.set_state("RESULTS")  # the alarm / redo step, then back to planning
 	_flash = 1.0
 	Audio.play("alarm")
 	App.haptic(60)
@@ -404,6 +405,7 @@ func _alarm(f: Dictionary) -> void:
 
 func _stopped() -> void:
 	mode = "caught"
+	App.set_state("RESULTS")
 	# read the result now: "Back to planning" (from pause) may clear the frames while we wait
 	var have := bool(frames[frames.size() - 1]["have"]) if not frames.is_empty() else false
 	var mine := _run_no
